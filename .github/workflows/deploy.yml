@@ -1,0 +1,94 @@
+# Veröffentlicht das Spiel auf Cloudflare Pages.
+#   - Push auf main     -> Live-Version (normalerweise https://kraterkrawall.pages.dev)
+#   - Pull Request      -> Vorschau-Link, der als Kommentar im Pull Request erscheint
+#
+# Benötigte Repository-Secrets (Settings -> Secrets and variables -> Actions):
+#   CLOUDFLARE_API_TOKEN   API-Token mit der Berechtigung "Cloudflare Pages: Edit"
+#   CLOUDFLARE_ACCOUNT_ID  Account-ID aus dem Cloudflare-Dashboard
+
+name: Veröffentlichen
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: deploy-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  PROJECT_NAME: kraterkrawall
+  WRANGLER: npx --yes wrangler@4
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # Pull Requests aus fremden Forks haben keinen Zugriff auf die Secrets
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Tests
+        run: npm test
+
+      - name: Secrets vorhanden?
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Die Secrets CLOUDFLARE_API_TOKEN und/oder CLOUDFLARE_ACCOUNT_ID fehlen (Settings -> Secrets and variables -> Actions)."
+            exit 1
+          fi
+
+      - name: Spieldateien zusammenstellen
+        run: |
+          rm -rf dist
+          mkdir dist
+          cp -r index.html style.css src dist/
+
+      - name: Cloudflare-Pages-Projekt anlegen (nur beim ersten Mal)
+        run: |
+          if $WRANGLER pages project list | grep -qw "$PROJECT_NAME"; then
+            echo "Projekt $PROJECT_NAME existiert schon."
+          else
+            $WRANGLER pages project create "$PROJECT_NAME" --production-branch=main
+          fi
+
+      - name: Hochladen
+        id: deploy
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            BRANCH="$HEAD_REF"
+          else
+            BRANCH="main"
+          fi
+          set -o pipefail
+          $WRANGLER pages deploy dist --project-name="$PROJECT_NAME" --branch="$BRANCH" --commit-dirty=true 2>&1 | tee deploy.log
+          URL=$(grep -oE 'https://[a-zA-Z0-9.-]+\.pages\.dev' deploy.log | tail -1)
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+          echo "### 💥 Kraterkrawall ist online: $URL" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Vorschau-Link im Pull Request posten
+        if: github.event_name == 'pull_request' && steps.deploy.outputs.url != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          URL: ${{ steps.deploy.outputs.url }}
+        run: |
+          BODY="💥 **Vorschau zum Ausprobieren:** $URL
+          (Stand: Commit ${{ github.event.pull_request.head.sha }})"
+          gh pr comment ${{ github.event.pull_request.number }} --repo "${{ github.repository }}" --edit-last --body "$BODY" \
+            || gh pr comment ${{ github.event.pull_request.number }} --repo "${{ github.repository }}" --body "$BODY"

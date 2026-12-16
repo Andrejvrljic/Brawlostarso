@@ -18,6 +18,18 @@ Wer zuerst 100 % hat, gewinnt. Ist die Zeit (2:30) um, gewinnt das Team mit mehr
 Außerdem: Büsche zum Verstecken, Wasser (blockiert Laufen, nicht Schüsse), zerstörbare Kisten,
 Munition, die nachlädt, Lebensregeneration außerhalb des Kampfes und Bots mit eigener KI.
 
+## Online spielen
+
+Das Spiel wird automatisch auf **Cloudflare Pages** veröffentlicht (`.github/workflows/deploy.yml`):
+
+- Jeder Merge in `main` aktualisiert die Live-Version, normalerweise **https://kraterkrawall.pages.dev**.
+  Die genaue Adresse steht nach jedem Lauf unter **Actions → Veröffentlichen** in der Zusammenfassung.
+- Jeder Pull Request bekommt einen eigenen **Vorschau-Link** als Kommentar. So kann man Änderungen
+  (auch am iPad) ausprobieren, bevor man mergt.
+
+Einmalig nötig: Die Repository-Secrets `CLOUDFLARE_API_TOKEN` (Berechtigung „Cloudflare Pages: Edit“)
+und `CLOUDFLARE_ACCOUNT_ID` unter **Settings → Secrets and variables → Actions** anlegen.
+
 ## Starten
 
 Du brauchst nur [Node.js](https://nodejs.org) (Version 18 oder neuer). Es müssen keine Pakete installiert werden.

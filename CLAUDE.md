@@ -15,6 +15,9 @@ Aufbau und Anleitungen: `README.md` und `CONTRIBUTING.md`.
   und ohne Nachfrage einen Pull Request gegen `main` erstellen. Danach den Link zum Pull Request nennen.
 - Nie direkt auf `main` pushen.
 - Titel und Beschreibung des Pull Requests auf Deutsch, in einfachen Worten: was ist neu, wie wurde getestet.
+- Veröffentlicht wird automatisch über GitHub Actions auf Cloudflare Pages (`.github/workflows/deploy.yml`).
+  Jeder Pull Request bekommt einen Vorschau-Link als Kommentar. Neue Spieldateien außerhalb von
+  `index.html`, `style.css` und `src/` müssen dort im Schritt „Spieldateien zusammenstellen“ ergänzt werden.
 - Zwei Leute arbeiten parallel (Andrejvrljic und dranoelgaming). Vor dem Start den neuesten Stand von `main` holen.
 
 ## Stil
