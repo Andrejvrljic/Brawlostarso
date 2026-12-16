@@ -1,0 +1,14 @@
+{
+  "name": "kraterkrawall",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kraterkrawall – ein 3-gegen-3-Arena-Brawler im Browser (HTML5 Canvas, ohne Abhängigkeiten).",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

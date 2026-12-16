@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#1b1035">
+  <meta name="description" content="Kraterkrawall – ein 3-gegen-3-Arena-Brawler im Browser.">
+  <title>Kraterkrawall</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%A5%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="menu" class="overlay">
+    <div class="menu-inner">
+      <h1 class="logo">Krater<span>krawall</span></h1>
+      <p class="tagline">3 gegen 3 · Haltet die Zone im Krater!</p>
+      <div id="fighters" class="fighters"></div>
+      <button id="play" class="btn big" type="button">Spielen</button>
+      <div class="help">
+        <div><b>PC:</b> WASD laufen · Maus zielen · Linksklick/Leertaste Angriff · Rechtsklick/E Super · Esc Pause</div>
+        <div><b>Handy:</b> links ziehen = laufen · rechts ziehen &amp; loslassen = zielen · rechts tippen = Auto-Ziel · gelber Knopf = Super</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="end" class="overlay hidden">
+    <div class="panel">
+      <h2 id="end-title"></h2>
+      <p id="end-sub"></p>
+      <div id="end-stats" class="end-stats"></div>
+      <div class="row">
+        <button id="again" class="btn" type="button">Nochmal</button>
+        <button id="to-menu" class="btn ghost" type="button">Menü</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pause" class="overlay hidden">
+    <div class="panel">
+      <h2>Pause</h2>
+      <div class="row">
+        <button id="resume" class="btn" type="button">Weiter</button>
+        <button id="quit" class="btn ghost" type="button">Aufgeben</button>
+      </div>
+    </div>
+  </div>
+
+  <button id="pause-btn" class="icon-btn hidden" type="button" aria-label="Pause">❚❚</button>
+  <button id="mute-btn" class="icon-btn" type="button" aria-label="Ton an/aus">🔊</button>
+
+  <div id="rotate" class="rotate-hint">
+    <div>📱↻</div>
+    <p>Bitte das Handy quer halten</p>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
