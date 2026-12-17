@@ -44,6 +44,26 @@ Dann im Browser **http://localhost:8080** öffnen.
 | Super | Rechtsklick oder E | gelben Knopf tippen oder ziehen |
 | Pause | Esc oder P | ❚❚ oben links |
 
+## CodeKiste: der Code all deiner Webseiten 📦
+
+Im Ordner `code/` liegt eine zweite Seite: **CodeKiste**. Dort gibst du deinen GitHub-Namen ein und siehst
+alle deine Repos (also deine Webseiten). Bei jedem Repo kannst du durch die Dateien klicken und den Code lesen.
+
+- Nach `npm start` unter **http://localhost:8080/code/** öffnen.
+- Alle Repos eines Kontos, mit Suche, Sortierung und Link zur Live-Seite (GitHub Pages)
+- Dateibaum, Dateisuche, farbiger Code mit Zeilennummern, Branch-Auswahl
+- Code kopieren, Datei herunterladen, ganzes Projekt als ZIP, Link zu einer bestimmten Zeile teilen
+- Funktioniert auch auf dem Handy (Knopf „📁 Dateien“ unten rechts)
+- Du kannst auch einen Link einfügen, z. B. `https://github.com/Andrejvrljic/Brawlostarso`
+
+**Private Repos:** Ohne Anmeldung zeigt GitHub nur öffentliche Repos (und erlaubt 60 Abfragen pro Stunde).
+Für private Repos trägst du in den ⚙️ Einstellungen einen *Fine-grained Token* mit dem Recht
+„Contents: Read-only“ ein. Der Token bleibt nur in deinem Browser.
+
+**Online stellen:** Die Seite braucht keinen eigenen Server. Wenn du auf GitHub unter
+*Settings → Pages* den Branch `main` veröffentlichst, ist sie unter
+`https://<dein-name>.github.io/Brawlostarso/code/` erreichbar (und das Spiel unter `…/Brawlostarso/`).
+
 ## Tests
 
 ```bash
@@ -59,6 +79,7 @@ und ob ein komplettes Bot-Match ohne Fehler durchläuft. Bei jedem Pull Request 
 index.html        Seite mit Menü, Pause- und Endbildschirm
 style.css         Aussehen der Menüs
 server.js         kleiner Webserver für `npm start`
+code/             CodeKiste: Code-Ansicht für alle deine Repos (index.html, app.js, github.js, highlight.js)
 src/
   main.js         Start, Menü, Spielschleife
   game.js         Spiellogik eines Matches (Treffer, Zone, Respawn …)

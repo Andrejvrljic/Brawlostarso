@@ -1,7 +1,7 @@
 // Kleiner Webserver ohne Abhängigkeiten: `npm start` und dann http://localhost:8080 öffnen.
 // (ES-Module funktionieren im Browser nicht per Doppelklick auf index.html, daher der Server.)
 import http from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -28,6 +28,11 @@ http.createServer(async (req, res) => {
       res.writeHead(403);
       return res.end('Verboten');
     }
+    if ((await stat(file)).isDirectory()) {
+      // /code → /code/ (sonst stimmen relative Pfade wie code.css nicht)
+      res.writeHead(301, { Location: encodeURI(`${path.replace(/^\/+/, "/")}/`) });
+      return res.end();
+    }
     const data = await readFile(file);
     res.writeHead(200, { 'Content-Type': types[extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-store' });
     res.end(data);
@@ -37,4 +42,5 @@ http.createServer(async (req, res) => {
   }
 }).listen(port, () => {
   console.log(`Kraterkrawall läuft auf http://localhost:${port}`);
+  console.log(`CodeKiste (dein Code) auf  http://localhost:${port}/code/`);
 });

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16102e">
+  <meta name="description" content="CodeKiste – alle deine Webseiten und ihr Code an einem Ort, direkt von GitHub.">
+  <title>CodeKiste</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%A6%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="code.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">📦 Code<span>Kiste</span></a>
+    <nav class="top-nav" id="top-nav"></nav>
+    <button class="icon-btn" id="open-settings" type="button" title="Einstellungen" aria-label="Einstellungen">⚙️</button>
+  </header>
+
+  <div id="app" class="app" aria-live="polite"></div>
+
+  <footer class="foot">
+    <span id="rate"></span>
+    <span>Daten direkt von GitHub · nichts wird gespeichert außer in deinem Browser</span>
+  </footer>
+
+  <dialog id="settings" class="dialog">
+    <form method="dialog" class="dialog-inner" id="settings-form">
+      <h2>Einstellungen</h2>
+      <p>
+        Ohne Token siehst du alle <b>öffentlichen</b> Repos (60 GitHub-Anfragen pro Stunde).
+        Mit einem <b>Token</b> siehst du auch deine <b>privaten</b> Repos und hast 5000 Anfragen pro Stunde.
+      </p>
+      <label for="token-input">GitHub-Token (nur Lesen)</label>
+      <input id="token-input" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+      <p class="hint">
+        So bekommst du einen: GitHub → Settings → Developer settings → Personal access tokens →
+        <b>Fine-grained tokens</b> → „Generate new token“. Bei <i>Repository access</i> „All repositories“ wählen,
+        bei <i>Permissions</i> nur <b>Contents: Read-only</b>.
+        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Direkt zur Seite ↗</a>
+      </p>
+      <p class="hint warn">
+        Der Token bleibt nur in diesem Browser (localStorage) und wird nur an api.github.com geschickt.
+        Benutze ihn nicht auf fremden oder geteilten Computern.
+      </p>
+      <p id="token-status" class="hint"></p>
+      <div class="dialog-actions">
+        <button class="btn ghost" type="button" id="token-clear">Token löschen</button>
+        <button class="btn ghost" type="button" id="cache-clear">Neu laden von GitHub</button>
+        <span class="grow"></span>
+        <button class="btn ghost" value="cancel" formnovalidate>Schließen</button>
+        <button class="btn" type="button" id="token-save">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
