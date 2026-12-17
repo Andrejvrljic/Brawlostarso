@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#2b3a26">
+  <meta name="description" content="Lindenhof – ein Reiterhof-Spiel in 3D im Browser.">
+  <title>Lindenhof – Mein Reiterhof</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%B4%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- Ladebildschirm -->
+  <div id="loading" class="overlay">
+    <div class="panel center">
+      <h1 class="logo">Lindenhof</h1>
+      <p id="loading-text">Der Hof wird aufgebaut …</p>
+    </div>
+  </div>
+
+  <!-- Startmenü -->
+  <div id="menu" class="overlay hidden">
+    <div class="panel wide">
+      <h1 class="logo">Lindenhof</h1>
+      <p class="tagline">Dein eigenes Pferd auf einem Reiterhof – pflegen, reiten, Turniere gewinnen.</p>
+      <div id="continue-box" class="hidden">
+        <button id="continue" class="btn big" type="button">Weiterspielen</button>
+        <p class="small" id="continue-info"></p>
+        <hr>
+      </div>
+      <form id="new-game">
+        <div class="grid2">
+          <label>Dein Name<input id="rider-name" maxlength="16" value="Lara" required></label>
+          <label>Name des Pferdes<input id="horse-name" maxlength="16" value="Luna" required></label>
+        </div>
+        <label>Fellfarbe</label>
+        <div id="coats" class="swatches"></div>
+        <div class="grid2">
+          <label>Abzeichen<select id="marking"></select></label>
+          <label>Rasse<select id="breed"></select></label>
+        </div>
+        <label>Grafikqualität
+          <select id="quality">
+            <option value="low">Niedrig (Handy, alter Laptop)</option>
+            <option value="medium" selected>Mittel</option>
+            <option value="high">Hoch (starke Grafikkarte)</option>
+          </select>
+        </label>
+        <button class="btn big" type="submit">Neues Spiel</button>
+      </form>
+      <details class="help">
+        <summary>Steuerung</summary>
+        <div><b>Laufen:</b> WASD · <b>Rennen:</b> Shift · <b>Kamera:</b> Maus ziehen, Mausrad zoomt</div>
+        <div><b>Aktion:</b> E · <b>Pferd:</b> Zahlen 1–6 (oder antippen)</div>
+        <div><b>Reiten:</b> W/S Gangart wechseln · A/D lenken · Leertaste springen · E absteigen</div>
+        <div><b>Handy:</b> links wischen = laufen, rechts wischen = Kamera, Knöpfe für Aktionen</div>
+      </details>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="clock" class="chip"></div>
+    <div id="money" class="chip"></div>
+    <div id="inv" class="chip"></div>
+  </div>
+  <div id="horse-panel" class="hidden">
+    <div id="horse-title"></div>
+    <div id="needs"></div>
+  </div>
+  <div id="ride-panel" class="hidden">
+    <div id="gaits"></div>
+  </div>
+  <div id="tourney-hud" class="hidden"></div>
+  <div id="toasts"></div>
+  <div id="jump-hint" class="hidden">Leertaste: Springen!</div>
+
+  <div id="bottom">
+    <div id="actions" class="hidden"></div>
+    <div id="prompt" class="hidden"></div>
+    <div id="progress" class="hidden"><div></div></div>
+  </div>
+
+  <button id="menu-btn" class="icon-btn hidden" type="button" aria-label="Menü">☰</button>
+  <button id="mute-btn" class="icon-btn hidden" type="button" aria-label="Ton an/aus">🔊</button>
+
+  <!-- Touch-Steuerung -->
+  <div id="stick" class="hidden"><div id="knob"></div></div>
+  <div id="touch-buttons">
+    <button data-key="KeyE" type="button">E</button>
+    <button data-key="Space" type="button" class="ride-only">⤒</button>
+    <button data-key="KeyW" type="button" class="ride-only">+</button>
+    <button data-key="KeyS" type="button" class="ride-only">−</button>
+    <button data-hold="ShiftLeft" type="button" class="walk-only">🏃</button>
+  </div>
+
+  <!-- Dialoge -->
+  <div id="dialog" class="overlay hidden">
+    <div class="panel">
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-body"></div>
+      <div class="row"><button id="dialog-close" class="btn ghost" type="button">Schließen</button></div>
+    </div>
+  </div>
+
+  <div id="pause" class="overlay hidden">
+    <div class="panel center">
+      <h2>Pause</h2>
+      <div class="col">
+        <button id="resume" class="btn" type="button">Weiter</button>
+        <button id="save-quit" class="btn ghost" type="button">Speichern &amp; zum Menü</button>
+      </div>
+      <details class="help">
+        <summary>Steuerung</summary>
+        <div><b>Laufen:</b> WASD · <b>Rennen:</b> Shift · <b>Kamera:</b> Maus ziehen, Mausrad zoomt</div>
+        <div><b>Aktion:</b> E · <b>Pferd:</b> Zahlen 1–6 (oder antippen)</div>
+        <div><b>Reiten:</b> W/S Gangart · A/D lenken · Leertaste springen · E absteigen</div>
+      </details>
+    </div>
+  </div>
+
+  <div id="fade"></div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
