@@ -185,8 +185,29 @@ export function buildTubes(rig, tubes) {
   g.setAttribute('along', new THREE.Float32BufferAttribute(along, 1));
   g.setAttribute('ang', new THREE.Float32BufferAttribute(ang, 1));
   g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(pos.length), 3));
+  fixWinding(pos, nor, idx);
   g.setIndex(idx);
   return g;
+}
+
+/**
+ * Dreht Dreiecke um, deren Umlaufsinn nicht zu den Vertex-Normalen passt
+ * (sonst sieht man durch die Vorderseite auf die Innenseite).
+ */
+export function fixWinding(pos, nor, idx) {
+  let flipped = 0;
+  for (let t = 0; t < idx.length; t += 3) {
+    const a = idx[t] * 3, b = idx[t + 1] * 3, c = idx[t + 2] * 3;
+    const ux = pos[b] - pos[a], uy = pos[b + 1] - pos[a + 1], uz = pos[b + 2] - pos[a + 2];
+    const vx = pos[c] - pos[a], vy = pos[c + 1] - pos[a + 1], vz = pos[c + 2] - pos[a + 2];
+    const fx = uy * vz - uz * vy, fy = uz * vx - ux * vz, fz = ux * vy - uy * vx;
+    const nx = nor[a] + nor[b] + nor[c], ny = nor[a + 1] + nor[b + 1] + nor[c + 1], nz = nor[a + 2] + nor[b + 2] + nor[c + 2];
+    if (fx * nx + fy * ny + fz * nz < 0) {
+      const tmp = idx[t + 1]; idx[t + 1] = idx[t + 2]; idx[t + 2] = tmp;
+      flipped++;
+    }
+  }
+  return flipped;
 }
 
 /**

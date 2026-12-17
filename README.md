@@ -6,6 +6,10 @@ Läuft am PC (Tastatur + Maus) und auf Handy/Tablet (Touch-Joysticks, quer halte
 **Spielmodus „Kraterzone“:** In der Mitte des Kraters liegt eine Zone. Steht nur dein Team darin, füllt sich eure Leiste.
 Wer zuerst 100 % hat, gewinnt. Ist die Zeit (2:30) um, gewinnt das Team mit mehr Prozent.
 
+> **Neu: Lindenhof – Mein Reiterhof 🐴** – ein zweites Spiel in diesem Repo: ein Reiterhof in 3D mit
+> realistischer Grafik (Pferd pflegen, reiten, Springturniere). Nach `npm start` unter
+> **http://localhost:8080/reiterhof/** – mehr dazu in [`reiterhof/README.md`](reiterhof/README.md).
+
 ## Kämpfer
 
 | Kämpfer | Rolle | Angriff | Super |

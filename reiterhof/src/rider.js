@@ -46,10 +46,10 @@ function tubeDefs() {
     id: P_HEAD, radial: 20, steps: 4, ref: [1, 0, 0],
     points: [
       { p: [0, 1.435, 0.015], r: [0.05, 0.05], bone: 'head' },
-      { p: [0, 1.47, 0.02], r: [0.072, 0.082], bone: 'head', off: [0, -0.01] },
-      { p: [0, 1.52, 0.012], r: [0.088, 0.1], bone: 'head' },
-      { p: [0, 1.575, 0.0], r: [0.094, 0.106], bone: 'head' },
-      { p: [0, 1.625, -0.008], r: [0.078, 0.09], bone: 'head' },
+      { p: [0, 1.47, 0.004], r: [0.07, 0.082], bone: 'head', off: [0, -0.01] },
+      { p: [0, 1.52, -0.012], r: [0.084, 0.1], bone: 'head' },
+      { p: [0, 1.575, -0.02], r: [0.088, 0.106], bone: 'head' },
+      { p: [0, 1.625, -0.026], r: [0.074, 0.09], bone: 'head' },
     ],
   });
   for (const [S, s, id] of [['L', 1, P_LEG], ['R', -1, P_LEG + 1]]) {
@@ -108,10 +108,10 @@ function hairStrands() {
   }
   // Pony / Seitensträhnen
   for (const s of [1, -1]) {
-    for (let i = 0; i < 3; i++) {
-      const x = s * (0.06 + i * 0.012);
-      const pts = [[x, 1.6, 0.07 - i * 0.02], [x * 1.1, 1.55, 0.085 - i * 0.02], [x * 1.08, 1.49, 0.078 - i * 0.02]];
-      strands.push({ pts, width: 0.04, side: [0, 0, 1], w: pts.map(() => ({ head: 1 })), taper: 0.5 });
+    for (let i = 0; i < 2; i++) {
+      const x = s * (0.096 + i * 0.006);
+      const pts = [[x, 1.62, 0.03 - i * 0.025], [x * 1.02, 1.55, 0.035 - i * 0.025], [x * 0.98, 1.47, 0.025 - i * 0.025]];
+      strands.push({ pts, width: 0.03, side: [0, 0, 1], w: pts.map(() => ({ head: 1 })), taper: 0.5 });
     }
   }
   return strands;
@@ -139,7 +139,7 @@ export class RiderModel {
       map: tex.hair, alphaTest: 0.3, side: THREE.DoubleSide, color: COLORS.hair, roughness: 0.6,
     });
     this.hair = new THREE.SkinnedMesh(buildStrands(this.rig, hairStrands()), hairMat);
-    this.hair.castShadow = true;
+    this.hair.castShadow = false; // Haare werfen keinen Schatten ins Gesicht
     this.group.add(this.body, this.hair);
     bindMeshes(this.rig, [this.body, this.hair]);
     this.addHead(hairMat);
@@ -178,10 +178,9 @@ export class RiderModel {
     const capGeo = new THREE.SphereGeometry(0.1, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.6);
     const capMat = new THREE.MeshStandardMaterial({ color: COLORS.hair, roughness: 0.65 });
     const cap = new THREE.Mesh(capGeo, capMat);
-    cap.scale.set(1.0, 0.98, 1.1);
+    cap.scale.set(1.0, 1.18, 1.18);
     cap.rotation.x = -0.75;
-    this.rig.attach(head, cap, [0, 1.56, -0.012]);
-    cap.castShadow = true;
+    this.rig.attach(head, cap, [0, 1.578, -0.022]);
     this.hairCap = cap;
     // Zopfgummi
     const tie = new THREE.Mesh(new THREE.TorusGeometry(0.02, 0.008, 6, 12), new THREE.MeshStandardMaterial({ color: 0x9a2a4a }));
@@ -211,7 +210,7 @@ export class RiderModel {
     for (const s of [1, -1]) {
       const ear = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 8), skin);
       ear.scale.set(0.5, 1, 0.8);
-      this.rig.attach(head, ear, [s * 0.093, 1.535, 0.0]);
+      this.rig.attach(head, ear, [s * 0.085, 1.535, -0.014]);
     }
     // Reithelm (nur beim Reiten)
     const helmet = new THREE.Group();
@@ -219,7 +218,7 @@ export class RiderModel {
       new THREE.SphereGeometry(0.118, 28, 16, 0, Math.PI * 2, 0, Math.PI * 0.55),
       new THREE.MeshPhysicalMaterial({ color: 0x15171c, roughness: 0.55, sheen: 1, sheenColor: new THREE.Color(0.25, 0.25, 0.3) }),
     );
-    shell.scale.set(1, 0.95, 1.12);
+    shell.scale.set(1.04, 1.05, 1.12);
     helmet.add(shell);
     const visor = new THREE.Mesh(
       new THREE.CylinderGeometry(0.12, 0.122, 0.012, 24, 1, false, -0.9, 1.8),
@@ -231,7 +230,7 @@ export class RiderModel {
     helmet.add(visor);
     helmet.rotation.x = -0.15;
     helmet.traverse((m) => { if (m.isMesh) m.castShadow = true; });
-    this.rig.attach(head, helmet, [0, 1.565, -0.005]);
+    this.rig.attach(head, helmet, [0, 1.585, -0.02]);
     this.helmet = helmet;
     helmet.visible = false;
   }

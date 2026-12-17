@@ -197,6 +197,7 @@ export class World {
     const S = 38;
     Object.assign(sh.camera, { left: -S, right: S, top: S, bottom: -S, near: 1, far: 400 });
     sh.bias = -0.0004;
+    sh.normalBias = 0.03; // verhindert Schattenakne auf Gesicht und Fell
     sh.normalBias = 0.04;
     this.scene.add(this.sun, this.sun.target);
     this.hemi = new THREE.HemisphereLight(0xbcd4ff, 0x4d5a2e, 0.5);
@@ -243,7 +244,7 @@ export class World {
     } else {
       // Mondlicht
       this.sun.color.setRGB(0.55, 0.65, 0.95);
-      this.sun.intensity = 0.25;
+      this.sun.intensity = 0.3;
       const moon = new THREE.Vector3(-dir.x, Math.max(0.4, -dir.y), -dir.z).normalize();
       this.sun.position.copy(focus).addScaledVector(moon, 150);
     }
@@ -254,7 +255,7 @@ export class World {
     this.sun.position.sub(focus).add(this.sun.target.position);
     this.sun.target.updateMatrixWorld();
 
-    this.hemi.intensity = lerp(0.08, 0.75, day);
+    this.hemi.intensity = lerp(0.2, 0.75, day);
     this.hemi.color.setRGB(lerp(0.25, 0.74, day), lerp(0.3, 0.83, day), lerp(0.5, 1, day));
     this.renderer.toneMappingExposure = lerp(0.95, 0.5, day);
     // Nebel in Horizontfarbe
@@ -262,7 +263,7 @@ export class World {
     const fog = fogNight.clone().lerp(fogDay, day).lerp(fogGold, golden * 0.7);
     this.scene.fog.color.copy(fog);
     this.stars.material.opacity = 1 - smoothstep(-8, 2, elev);
-    this.scene.environmentIntensity = lerp(0.1, 0.6, day);
+    this.scene.environmentIntensity = lerp(0.16, 0.6, day);
     for (const { light, bulb } of this.lamps) {
       const on = 1 - smoothstep(-2, 6, elev);
       light.intensity = on * 18;
